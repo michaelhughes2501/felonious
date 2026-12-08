@@ -37,7 +37,7 @@ felonious/
 │
 ├── backend-node/                 # Node implementation
 │   ├── index.js                  # Express app, middleware, routes
-│   ├── package.json              # scripts: start (node), dev (nodemon)
+│   ├── package.json              # scripts: start (node), dev (node --watch)
 │   ├── .env.example
 │   ├── config/db.js              # promise-based mysql2 pool
 │   ├── models/                   # Kit.js, Connect.js, Item.js
@@ -84,7 +84,7 @@ python app.py              # debug=True
 cd backend-node
 npm install
 cp .env.example .env       # set DB_HOST, DB_USER, DB_PASS, DB_NAME, PORT
-npm run dev                # nodemon
+npm run dev                # node --watch (restarts on file changes)
 # or: npm start            # production
 ```
 
