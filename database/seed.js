@@ -1,11 +1,11 @@
 const mysql = require('mysql2/promise');
 const fs = require('fs');
 const path = require('path');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 // Try to load env from backend-node if not in root
 if (!process.env.DB_USER) {
-  require('dotenv').config({ path: path.join(__dirname, '../backend-node/.env') });
+  require('dotenv').config({ path: path.join(__dirname, '../backend-node/.env'), quiet: true });
 }
 
 async function seed() {
