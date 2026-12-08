@@ -1,11 +1,18 @@
 import js from '@eslint/js'
+import react from 'eslint-plugin-react'
 
 export default [
   js.configs.recommended,
   {
+    files: ['**/*.{js,jsx}'],
+    plugins: { react },
+    settings: { react: { version: 'detect' } },
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
       globals: {
         window: 'readonly',
         document: 'readonly',
@@ -31,6 +38,7 @@ export default [
       },
     },
     rules: {
+      'react/jsx-uses-vars': 'error',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       'no-console': 'warn',
     },
