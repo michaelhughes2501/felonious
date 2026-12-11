@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
@@ -32,4 +33,10 @@ if __name__ == "__main__":
         data={},
         run_id="pre-fix",
     )
-    app.run(debug=True, port=5000)
+    # Debug mode exposes the Werkzeug debugger (remote code execution if reachable),
+    # so it is opt-in: FLASK_DEBUG=1 for local development only.
+    app.run(
+        debug=os.getenv("FLASK_DEBUG", "0").lower() in ("1", "true"),
+        host=os.getenv("HOST", "127.0.0.1"),
+        port=int(os.getenv("PORT", "5000")),
+    )

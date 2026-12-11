@@ -101,6 +101,12 @@ npm run lint               # ESLint
 
 To target the Flask backend instead, edit the proxy target in `frontend/vite.config.js` to `http://localhost:5000` — but note Flask doesn't implement `/api/kits`, `/api/connects`, or `/api/auth/*`, so most of the app will break against it until those routes are ported.
 
+## Docker
+
+```bash
+docker compose up --build   # MySQL + Node API serving the built frontend on :5001
+```
+
 ## Environment
 
 Each backend reads `.env` from its own directory.

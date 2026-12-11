@@ -1,6 +1,3 @@
-# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
-
 name: Node.js CI
 
 on:
@@ -9,23 +6,49 @@ on:
   pull_request:
     branches: [ "master" ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x, 22.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
-
     steps:
     - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+    - uses: actions/setup-node@v4
       with:
-        node-version: ${{ matrix.node-version }}
+        node-version: 22.x
         cache: 'npm'
     - run: npm ci
-    - run: npm run build --if-present
+    - run: npm run lint --workspace=frontend
+    - run: npm run build --workspace=frontend
     - run: npm test
+
+  schema:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot" --health-interval 5s --health-retries 30
+    steps:
+    - uses: actions/checkout@v4
+    - name: Apply schema.sql twice (must be re-runnable, no duplicate sample rows)
+      run: |
+        mysql -h 127.0.0.1 -uroot -proot < database/schema.sql
+        mysql -h 127.0.0.1 -uroot -proot < database/schema.sql
+        test "$(mysql -h 127.0.0.1 -uroot -proot -N -e 'SELECT COUNT(*) FROM felonious.kits')" = 5
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Compose stack serves HTTP 200
+      run: |
+        docker compose up -d --build
+        for i in $(seq 60); do curl -fsS -o /dev/null http://localhost:5001/api/health && break; sleep 2; done
+        for p in / /api/health /api/kits; do
+          code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:5001$p"); echo "$p -> $code"; [ "$code" = 200 ]
+        done
+        docker compose down -v
