@@ -21,6 +21,7 @@ def get_db():
     try:
         return mysql.connector.connect(
             host=host,
+            port=int(os.getenv("DB_PORT", "3306")),
             user=user,
             password=os.getenv("DB_PASS", ""),
             database=db_name,

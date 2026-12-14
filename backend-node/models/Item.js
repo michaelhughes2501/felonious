@@ -11,10 +11,10 @@ const ItemModel = {
     return rows[0] || null
   },
 
-  async create(name, description) {
+  async create(name, description, createdBy = null) {
     const [result] = await db.query(
-      'INSERT INTO items (name, description) VALUES (?, ?)',
-      [name, description]
+      'INSERT INTO items (name, description, created_by) VALUES (?, ?, ?)',
+      [name, description, createdBy]
     )
     return result.insertId
   },
