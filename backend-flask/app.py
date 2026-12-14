@@ -1,8 +1,9 @@
 import os
+
+from debug_logging import debug_log
+from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
-from dotenv import load_dotenv
-from debug_logging import debug_log
 
 load_dotenv()
 
@@ -10,6 +11,7 @@ app = Flask(__name__)
 CORS(app)
 
 from routes import register_routes
+
 register_routes(app)
 debug_log(
     hypothesis_id="H_ROUTES",

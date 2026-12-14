@@ -1,6 +1,6 @@
-import mysql.connector
 import os
 
+import mysql.connector
 from debug_logging import debug_log
 
 
