@@ -31,4 +31,3 @@ def debug_log(hypothesis_id: str, location: str, message: str, data: dict | None
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(payload, ensure_ascii=True) + "\n")
-

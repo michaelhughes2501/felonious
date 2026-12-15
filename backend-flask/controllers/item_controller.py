@@ -1,6 +1,6 @@
-from flask import request, jsonify
-from models.item import ItemModel
 from debug_logging import debug_log
+from flask import jsonify, request
+from models.item import ItemModel
 
 
 def get_all_items():
