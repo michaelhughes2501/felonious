@@ -1,9 +1,10 @@
 import os
 
-from debug_logging import debug_log
 from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
+
+from debug_logging import debug_log
 
 load_dotenv()
 

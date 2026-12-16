@@ -1,3 +1,5 @@
+from flask import Blueprint
+
 from controllers.item_controller import (
     create_item,
     delete_item,
@@ -5,7 +7,6 @@ from controllers.item_controller import (
     get_item,
     update_item,
 )
-from flask import Blueprint
 
 bp = Blueprint("items", __name__)
 
