@@ -1,5 +1,6 @@
-from debug_logging import debug_log
 from flask import jsonify, request
+
+from debug_logging import debug_log
 from models.item import ItemModel
 
 

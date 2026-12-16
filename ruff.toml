@@ -1,0 +1,3 @@
+# backend-flask/app.py runs from backend-flask/, so config, controllers, models
+# and routes there are first-party imports wherever ruff is run from.
+src = ["backend-flask"]
